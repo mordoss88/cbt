@@ -1,6 +1,6 @@
 # CBT Practice Log app: how to use it
 
-_Updated 2026-11-19. Also in the app: open **More** and tap **Guide**._
+_Updated 2026-12-06. Also in the app: open **More** and tap **Guide**._
 
 ## Start here
 
@@ -28,8 +28,9 @@ At the top of Thoughts you see the saying of the day and one small task, for exa
 Add the **Daily saying** widget to your home screen. It is part of this app, so you do not need another app.
 
 - iPhone: touch and hold the home screen, tap **Edit** then **Add Widget**, and pick CBT Practice Log.
-- Android: touch and hold the home screen, tap **Widgets**, and pick CBT Practice Log. It takes one row. To make it bigger or smaller, touch and hold it and drag the edges.
-- The saying changes every day, also when you do not open the app. On Android it can take up to an hour after midnight. The app sends the next 14 days at a time, so open it at least once every two weeks.
+- Android: touch and hold the home screen, tap **Widgets**, and pick CBT Practice Log. It starts at one row. To make it smaller (down to two cells) or bigger, touch and hold it and drag the edges. When it is bigger it shows more of the saying in bigger letters.
+- The saying changes every day just after midnight, also when you do not open the app. If you do not open the app for more than two weeks, the widget goes round the last two weeks of sayings again until you do.
+- After installing a new version of the app, remove the widget and add it again. **More > About** shows when the widget last changed on its own.
 - Tap **Helps** or **Not for me** on the widget to rate the saying. The rating is saved in the app the next time you open it.
 - On iPhone, tap the saying to open the app. Quick help is one tap away there.
 - The widget shows only the saying. Your entries never appear on the home screen.
@@ -118,6 +119,7 @@ The chat coach from the tracker is not in the app yet. Your coach notes and chat
 
 ## What changed
 
+- **2026-12-06**: The Android widget can be made smaller or bigger, and shows more of the saying when it is bigger. It changes to a new saying just after midnight, even when the app stays closed.
 - **2026-11-19**: Speak your entries: a **Speak** button on text boxes, on the phone only. The widget buttons show their labels again.
 - **2026-11-17**: The widget shows a new saying every day, even when the app stays closed. Pick the kind of sayings: both, putting things off, or social anxiety.
 - **2026-11-16**: Move your data by copy and paste: **Copy all my data** in the tracker, then paste it in Import. New sayings about procrastination and social anxiety.

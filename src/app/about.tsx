@@ -3,8 +3,10 @@ import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Platform, Pressable, Text, View } from 'react-native';
+import { getWidgetLastRedraw } from '../../modules/widget-props';
 import { COUNTRIES, dayKey, exportData } from '../core/cbt';
+import { widgetRedrawNote } from '../core/widgetSync';
 import { useStore } from '../data/store';
 import { Btn, Bullets, P, Page, Panel, Row } from '../ui/kit';
 import { C, F } from '../ui/theme';
@@ -13,6 +15,7 @@ export default function AboutScreen() {
   const { data, quotes, settings, setSettings, deleteAll } = useStore();
   const [confirm, setConfirm] = useState(false);
   const [msg, setMsg] = useState('');
+  const [widgetNote] = useState(() => (Platform.OS === 'android' ? widgetRedrawNote(getWidgetLastRedraw(), Date.now()) : ''));
 
   const doExport = async () => {
     const out = exportData({ ...data, quoteRatings: Object.values(quotes.ratings) }, Date.now());
@@ -45,6 +48,13 @@ export default function AboutScreen() {
           'Voice input (Speak) turns speech into text on this phone only. If the phone cannot, voice input stays off. Nothing you say is sent anywhere.',
         ]} />
       </Panel>
+      {Platform.OS === 'android' ? (
+        <Panel title="Home-screen widget">
+          <P>Hold the widget and drag its edges to make it smaller or bigger. A new saying comes just after midnight, even when the app stays closed.</P>
+          <P muted>{widgetNote}</P>
+          <P muted>After installing a new version of the app, remove the widget and add it again.</P>
+        </Panel>
+      ) : null}
       <Panel title="Your country, for the help numbers">
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
           {COUNTRIES.map((c) => (
