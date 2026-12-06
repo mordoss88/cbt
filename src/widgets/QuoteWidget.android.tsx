@@ -32,6 +32,12 @@ const QuoteWidget = (props: QuoteWidgetProps, environment?: any) => {
   let entry: [string, string, string, string] | null = null;
   for (const d of days) if (d[0] <= today) entry = d;
   if (!entry && days.length) entry = days[0];
+  // Past the end of the list (the app was not opened for a while): go round the list again, one a day,
+  // so the saying still changes daily. The next app open sends a fresh list.
+  if (entry && days.length > 1 && entry === days[days.length - 1] && entry[0] < today) {
+    const ms = (k: string) => Date.UTC(Number(k.slice(0, 4)), Number(k.slice(5, 7)) - 1, Number(k.slice(8, 10)));
+    entry = days[Math.round((ms(today) - ms(days[0][0])) / 864e5) % days.length];
+  }
   const quoteId = entry ? entry[1] : props.quoteId;
   const text = (entry ? entry[2] : props.text) || 'Open the app to get your saying for today.';
   const shownRating = entry ? entry[3] : props.rating;

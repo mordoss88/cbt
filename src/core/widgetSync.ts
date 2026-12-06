@@ -42,12 +42,19 @@ export function widgetSchedule(state: QuoteState, dayKeys: string[]): WidgetDay[
   });
 }
 
-/* The entry to show on `today`: that day, else the last day before it, else the first. Same rule as in the widget. */
+/* The entry to show on `today`: that day, else the first. Past the end of the list it goes round the list again,
+   one entry a day, so the widget still changes daily when the app has not been opened for a while.
+   Same rule as in the Android widget body (src/widgets/QuoteWidget.android.tsx). */
 export function widgetDayFor(days: WidgetDay[], today: string): WidgetDay | null {
   if (!days.length) return null;
   let best: WidgetDay | null = null;
   for (const d of days) if (d[0] <= today) best = d;
-  return best ?? days[0];
+  if (!best) return days[0];
+  if (days.length > 1 && best === days[days.length - 1] && best[0] < today) {
+    const ms = (k: string) => Date.UTC(Number(k.slice(0, 4)), Number(k.slice(5, 7)) - 1, Number(k.slice(8, 10)));
+    return days[Math.round((ms(today) - ms(days[0][0])) / 864e5) % days.length];
+  }
+  return best;
 }
 
 export function parsePending(pending: unknown): { id: string; rating: QuoteRating; at: string }[] {
@@ -83,4 +90,17 @@ export function nextDayKeys(now: number, n = WIDGET_DAYS) {
     out.push(dayKey(d.getTime()));
   }
   return out;
+}
+
+/* A line for the About screen: when the Android widget last redrew on its own, so a person can see whether the
+   midnight and hourly redraws happen. null = unknown. */
+export function widgetRedrawNote(last: { at: number; reason: string } | null, now: number): string {
+  if (!last) return 'The widget has not redrawn on its own yet. If it is on your home screen, remove it and add it again.';
+  const d = new Date(last.at);
+  const hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  const days = Math.round((Date.UTC(new Date(now).getFullYear(), new Date(now).getMonth(), new Date(now).getDate())
+    - Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+  const when = days === 0 ? 'today' : days === 1 ? 'yesterday' : `${days} days ago`;
+  const why = last.reason ? ` (${last.reason})` : '';
+  return `The widget last redrew on its own ${when} at ${hm}${why}.`;
 }
