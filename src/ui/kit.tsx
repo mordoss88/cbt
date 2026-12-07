@@ -2,10 +2,11 @@
 import Slider from '@react-native-community/slider';
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
-import React, { useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { anxietyLevel } from '../core/cbt';
+import { pageLayout } from '../core/pageLayout';
 import { MicButton } from './MicButton';
 import { QuickHelpFab } from './QuickHelpFab';
 import { C, F, levelColor } from './theme';
@@ -177,14 +178,51 @@ export function Row({ children, gap = 10, wrap = true }: { children: React.React
   return <View style={{ flexDirection: 'row', flexWrap: wrap ? 'wrap' : 'nowrap', gap, alignItems: 'center' }}>{children}</View>;
 }
 
-/* The warm page: gradient, safe area, scroll, room for the Quick help button. */
-export function Page({ children, scroll = true, help = true }: { children: React.ReactNode; scroll?: boolean; help?: boolean }) {
+/* True while the on-screen keyboard is up. */
+export function useKeyboardOpen() {
+  const [open, setOpen] = useState(() => Keyboard.isVisible());
+  useEffect(() => {
+    const ios = Platform.OS === 'ios';
+    const show = Keyboard.addListener(ios ? 'keyboardWillShow' : 'keyboardDidShow', () => setOpen(true));
+    const hide = Keyboard.addListener(ios ? 'keyboardWillHide' : 'keyboardDidHide', () => setOpen(false));
+    return () => { show.remove(); hide.remove(); };
+  }, []);
+  return open;
+}
+
+/* The warm page: gradient, safe area, scroll, room for the Quick help button.
+   `actions` (Save and other buttons) go in a bar pinned to the bottom. The page shrinks above the keyboard
+   (Android is edge-to-edge, so the window no longer resizes by itself), so the bar is never hidden behind it. */
+export function Page({ children, scroll = true, help = true, actions }: {
+  children: React.ReactNode; scroll?: boolean; help?: boolean; actions?: React.ReactNode;
+}) {
   const insets = useSafeAreaInsets();
-  const body = <View style={{ padding: 16, gap: 20, paddingBottom: 120 + insets.bottom, width: '100%', maxWidth: 640, alignSelf: 'center' }}>{children}</View>;
+  // KeyboardAvoidingView compares its own frame (relative to this page) with the keyboard (relative to the window),
+  // so it needs to know how far down the window the page starts: a stack header, the tab header, an iOS sheet.
+  const pageRef = useRef<React.ComponentRef<typeof View>>(null);
+  const [top, setTop] = useState(0);
+  const keyboardOpen = useKeyboardOpen();
+  const [barHeight, setBarHeight] = useState(0);
+  const hasActions = !!actions;
+  const l = pageLayout({ keyboardOpen, hasActions, barHeight, safeBottom: insets.bottom, help });
+  const inner = { width: '100%' as const, maxWidth: 640, alignSelf: 'center' as const };
+  const body = <View style={[inner, { padding: 16, gap: 20, paddingBottom: l.scrollPadBottom }]}>{children}</View>;
   return (
     <LinearGradient colors={[C.pageTop, C.pageBot]} style={{ flex: 1 }}>
-      {scroll ? <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive">{body}</ScrollView> : body}
-      {help ? <QuickHelpFab /> : null}
+      <View ref={pageRef} style={{ flex: 1 }} onLayout={() => pageRef.current?.measureInWindow((_x, y) => setTop(Math.max(0, y)))}>
+        <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={top} style={{ flex: 1 }}>
+          {scroll ? <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive">{body}</ScrollView> : <View style={{ flex: 1 }}>{body}</View>}
+          {hasActions ? (
+            <View onLayout={(e) => setBarHeight(e.nativeEvent.layout.height)}
+              style={{ backgroundColor: C.paper, borderTopWidth: 3, borderTopColor: C.ink, paddingTop: 10, paddingHorizontal: 16, paddingBottom: l.barPadBottom }}>
+              <View style={inner}>
+                <Row>{actions}</Row>
+              </View>
+            </View>
+          ) : null}
+          {l.showHelp ? <QuickHelpFab bottom={l.helpBottom} /> : null}
+        </KeyboardAvoidingView>
+      </View>
     </LinearGradient>
   );
 }

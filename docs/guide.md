@@ -1,6 +1,6 @@
 # CBT Practice Log app: how to use it
 
-_Updated 2026-11-19. Also in the app: open **More** and tap **Guide**._
+_Updated 2026-12-07. Also in the app: open **More** and tap **Guide**._
 
 ## Start here
 
@@ -13,6 +13,7 @@ CBT Practice Log helps you practise CBT skills for anxiety: write down anxious m
 - **Patterns**: your week, self-checks and what stands out in your entries.
 - **More**: your daily sayings, import, cloud backup, export, your country and privacy.
 - **Quick help**: the pink button at the bottom of every screen. Open it during panic.
+- **Save** and the other buttons of a form sit in a bar at the bottom of the screen. While you type they stay just above the keyboard.
 
 ## Today: one saying and one small task
 
@@ -72,7 +73,7 @@ A fear ladder lists situations you avoid, rated from 0 (easy) to 100 (hardest). 
 
 ## Quick help: during panic
 
-The pink **Quick help** button is on every screen.
+The pink **Quick help** button is on every screen. While the keyboard is open it hides so it does not cover what you write: close the keyboard and it is back.
 
 - A breathing guide starts by itself: in for 4, out for 6.
 - 5-4-3-2-1 grounding, and answers to common panic thoughts.
@@ -118,6 +119,7 @@ The chat coach from the tracker is not in the app yet. Your coach notes and chat
 
 ## What changed
 
+- **2026-12-07**: **Save** and the other form buttons stay above the keyboard, in a bar at the bottom of the screen.
 - **2026-11-19**: Speak your entries: a **Speak** button on text boxes, on the phone only. The widget buttons show their labels again.
 - **2026-11-17**: The widget shows a new saying every day, even when the app stays closed. Pick the kind of sayings: both, putting things off, or social anxiety.
 - **2026-11-16**: Move your data by copy and paste: **Copy all my data** in the tracker, then paste it in Import. New sayings about procrastination and social anxiety.

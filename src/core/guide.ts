@@ -6,7 +6,7 @@
 export type GuideBlock = string | string[];
 export interface GuideSection { id: string; title: string; blocks: GuideBlock[] }
 
-export const GUIDE_UPDATED = '2026-11-19';
+export const GUIDE_UPDATED = '2026-12-07';
 export const GUIDE: GuideSection[] = [
   { id: 'start', title: 'Start here', blocks: [
     'CBT Practice Log helps you practise CBT skills for anxiety: write down anxious moments, test your thoughts and face fears in small steps.',
@@ -15,7 +15,8 @@ export const GUIDE: GuideSection[] = [
       '**Ladder**: face fears in small steps, from easy to hard.',
       '**Patterns**: your week, self-checks and what stands out in your entries.',
       '**More**: your daily sayings, import, cloud backup, export, your country and privacy.',
-      '**Quick help**: the pink button at the bottom of every screen. Open it during panic.'] ] },
+      '**Quick help**: the pink button at the bottom of every screen. Open it during panic.',
+      '**Save** and the other buttons of a form sit in a bar at the bottom of the screen. While you type they stay just above the keyboard.'] ] },
   { id: 'today', title: 'Today: one saying and one small task', blocks: [
     'At the top of Thoughts you see the saying of the day and one small task, for example the weekly check-in, Part 2 of an entry, or your next ladder step.',
     ['Most sayings are about putting things off (procrastination) and about social anxiety. Each one has a short line on the CBT idea behind it.',
@@ -53,7 +54,7 @@ export const GUIDE: GuideSection[] = [
       '**Self-checks**: the GAD-7 anxiety check every 2 weeks, and a short personality test. They are for self-monitoring, not a diagnosis.',
       '**What stands out**: anxiety per entry, and your most common thinking traps, safety behaviors and body signs.'] ] },
   { id: 'quickhelp', title: 'Quick help: during panic', blocks: [
-    'The pink **Quick help** button is on every screen.',
+    'The pink **Quick help** button is on every screen. While the keyboard is open it hides so it does not cover what you write: close the keyboard and it is back.',
     ['A breathing guide starts by itself: in for 4, out for 6.', '5-4-3-2-1 grounding, and answers to common panic thoughts.',
       'When to get medical help, emergency numbers and crisis lines for your country.', '**Log this moment** opens a new entry when the wave has passed.'] ] },
   { id: 'import', title: 'Move your data from the tracker', blocks: [
@@ -83,6 +84,7 @@ export const GUIDE: GuideSection[] = [
       'No ads, no tracking, no analytics.'] ] },
 ];
 export const GUIDE_CHANGES: [string, string][] = [
+  ['2026-12-07', '**Save** and the other form buttons stay above the keyboard, in a bar at the bottom of the screen.'],
   ['2026-11-19', 'Speak your entries: a **Speak** button on text boxes, on the phone only. The widget buttons show their labels again.'],
   ['2026-11-17', 'The widget shows a new saying every day, even when the app stays closed. Pick the kind of sayings: both, putting things off, or social anxiety.'],
   ['2026-11-16', 'Move your data by copy and paste: **Copy all my data** in the tracker, then paste it in Import. New sayings about procrastination and social anxiety.'],

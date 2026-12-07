@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import type { ThoughtRecord } from '../core/types';
 import { useStore } from '../data/store';
-import { Btn, Field, P, Page, Panel, Rating, Row } from '../ui/kit';
+import { Btn, Field, P, Page, Panel, Rating } from '../ui/kit';
 
 export default function JournalScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -12,7 +12,7 @@ export default function JournalScreen() {
   const [r, setR] = useState<ThoughtRecord>(() => existing ?? { id: '', kind: 'journal', when: new Date().toISOString(), text: '' });
   const [withAnxiety, setWithAnxiety] = useState(typeof existing?.anxietyBefore === 'number');
   return (
-    <Page>
+    <Page actions={<Btn kind="primary" title="Save" disabled={!r.text?.trim()} onPress={async () => { await saveRecord(r); router.back(); }} />}>
       <Panel>
         <Field label="Write whatever is on your mind" value={r.text} onChangeText={(t) => setR({ ...r, text: t })} style={{ minHeight: 220 }} />
         {withAnxiety ? (
@@ -21,9 +21,6 @@ export default function JournalScreen() {
           <Btn small kind="ghost" title="Add an anxiety rating" onPress={() => setWithAnxiety(true)} />
         )}
       </Panel>
-      <Row>
-        <Btn kind="primary" title="Save" disabled={!r.text?.trim()} onPress={async () => { await saveRecord(r); router.back(); }} />
-      </Row>
       <P muted>Tip: to dictate, tap the microphone on your keyboard.</P>
     </Page>
   );
