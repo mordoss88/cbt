@@ -32,19 +32,18 @@ export default function StepScreen() {
   }
 
   return (
-    <Page>
+    <Page actions={<>
+      <Btn kind="primary" title="Save step" disabled={!text.trim()}
+        onPress={async () => { await saveStep({ ...(existing ?? {}), id: existing?.id, text: text.trim(), rating, ladder: ladderId }); router.back(); }} />
+      {existing ? (confirm
+        ? <Btn kind="danger" title="Yes, delete" onPress={async () => { await removeStep(existing.id); router.back(); }} />
+        : <Btn kind="ghost" title="Delete step" onPress={() => setConfirm(true)} />) : null}
+    </>}>
       <Panel>
         <Field label="A situation you avoid" value={text} onChangeText={setText} placeholder="For example: drive on a field road with someone I trust" />
         <Rating label="How hard does it feel? (0-100)" value={rating} onChange={setRating} low="Easy" high="Hardest" />
       </Panel>
       <P muted>Steps must be safe in real life. The target is the anxiety, not real danger. For driving: only when it is legal for you, start where there is no traffic, and pull over safely first if panic gets strong.</P>
-      <Row>
-        <Btn kind="primary" title="Save step" disabled={!text.trim()}
-          onPress={async () => { await saveStep({ ...(existing ?? {}), id: existing?.id, text: text.trim(), rating, ladder: ladderId }); router.back(); }} />
-        {existing ? (confirm
-          ? <Btn kind="danger" title="Yes, delete" onPress={async () => { await removeStep(existing.id); router.back(); }} />
-          : <Btn kind="ghost" title="Delete step" onPress={() => setConfirm(true)} />) : null}
-      </Row>
     </Page>
   );
 }

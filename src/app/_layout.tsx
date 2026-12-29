@@ -28,9 +28,12 @@ export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     Fredoka_600SemiBold, Fredoka_700Bold, Nunito_400Regular, Nunito_600SemiBold, Nunito_800ExtraBold, PatrickHand_400Regular,
   });
+  // The store hides the splash once the saved data is loaded (src/data/store.tsx). This is only a safety net
+  // so the splash can never hang if the database fails to open.
   useEffect(() => {
-    if (fontsLoaded || fontError) SplashScreen.hideAsync().catch(() => {});
-  }, [fontsLoaded, fontError]);
+    const t = setTimeout(() => SplashScreen.hideAsync().catch(() => {}), 8000);
+    return () => clearTimeout(t);
+  }, []);
   if (!fontsLoaded && !fontError) return <Loading />;
 
   const modal = {

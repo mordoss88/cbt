@@ -1,13 +1,13 @@
-/* The pink Quick help button. It sits at the bottom of every screen (through Page). */
+/* The pink Quick help button. It sits at the bottom of every screen (through Page), above the action bar if there is one. */
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { C, F } from './theme';
 
-export function QuickHelpFab() {
+export function QuickHelpFab({ bottom }: { bottom?: number } = {}) {
   const insets = useSafeAreaInsets();
   return (
-    <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, { justifyContent: 'flex-end', alignItems: 'center', paddingBottom: insets.bottom + 14 }]}>
+    <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, { justifyContent: 'flex-end', alignItems: 'center', paddingBottom: bottom ?? insets.bottom + 14 }]}>
       <Pressable accessibilityRole="button" accessibilityLabel="Quick help. Open during panic." onPress={() => router.push('/quick-help')}>
         {({ pressed }) => (
           <View style={{ paddingRight: 4, paddingBottom: 4 }}>

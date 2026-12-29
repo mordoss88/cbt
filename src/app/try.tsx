@@ -18,8 +18,15 @@ export default function TryScreen() {
   if (!step) return <Page><P>This step was deleted.</P></Page>;
   const ready = phase === 'saved' && typeof peak === 'number' && peak <= step.rating / 2;
 
+  const actions = phase === 'before'
+    ? <Btn kind="primary" title="I did it, log how it went" onPress={() => setPhase('after')} />
+    : phase === 'after'
+      ? <Btn kind="primary" title="Save the try" disabled={peak === null}
+          onPress={async () => { await addTry(step.id, { peak, predicted, happened, noSafety }); setPhase('saved'); }} />
+      : undefined;
+
   return (
-    <Page>
+    <Page actions={actions}>
       <Comic bg={C.sky} inner={{ gap: 8 }}>
         <Hand size={22}>{step.text}</Hand>
         <Row><Badge v={step.rating} /><P bold>Your rating</P></Row>
@@ -30,7 +37,6 @@ export default function TryScreen() {
             <Field label="Before: what do you predict will happen?" value={predicted} onChangeText={setPredicted} placeholder="For example: I will panic and have to stop" />
           </Panel>
           <P muted>Now do the step. Stay until the anxiety starts to drop, if you can. Quick help is at the bottom if you need it.</P>
-          <Btn kind="primary" title="I did it, log how it went" onPress={() => setPhase('after')} />
         </>
       ) : null}
       {phase === 'after' ? (
@@ -43,8 +49,6 @@ export default function TryScreen() {
               <Text style={{ fontFamily: F.bodySemi, fontSize: 15, color: C.ink, flex: 1 }}>I did it without safety behaviors</Text>
             </View>
           </Panel>
-          <Btn kind="primary" title="Save the try" disabled={peak === null}
-            onPress={async () => { await addTry(step.id, { peak, predicted, happened, noSafety }); setPhase('saved'); }} />
         </>
       ) : null}
       {phase === 'saved' ? (

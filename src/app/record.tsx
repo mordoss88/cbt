@@ -5,7 +5,7 @@ import { Alert } from 'react-native';
 import { BODY, SAFETY, TRAPS, ratingChange } from '../core/cbt';
 import type { ThoughtRecord } from '../core/types';
 import { useStore } from '../data/store';
-import { Btn, Chips, Comic, Field, Hand, P, Page, Panel, Rating, Row, Sticker } from '../ui/kit';
+import { Btn, Chips, Comic, Field, Hand, P, Page, Panel, Rating, Sticker } from '../ui/kit';
 import { C } from '../ui/theme';
 
 export default function RecordScreen() {
@@ -30,7 +30,10 @@ export default function RecordScreen() {
 
   if (step === 1) {
     return (
-      <Page>
+      <Page actions={<>
+        <Btn kind="primary" title="Save" onPress={() => save()} />
+        <Btn title="Save and do Part 2 now" onPress={() => save(2)} />
+      </>}>
         <Sticker bg={C.berry}>Part 1 · In the moment</Sticker>
         <Panel>
           <Field label="What happened? Where were you?" value={r.situation} onChangeText={(t) => set({ situation: t })} placeholder="For example: the daily call, I had to talk" />
@@ -47,17 +50,16 @@ export default function RecordScreen() {
           <Chips options={SAFETY.map((b) => ({ k: b, label: b }))} value={r.safety ?? []} onChange={(v) => set({ safety: v })} />
           <Field label="Something else" value={r.safetyOther} onChangeText={(t) => set({ safetyOther: t })} multiline={false} />
         </Panel>
-        <Row>
-          <Btn kind="primary" title="Save" onPress={() => save()} />
-          <Btn title="Save and do Part 2 now" onPress={() => save(2)} />
-        </Row>
         <P muted>You can do Part 2 later, when you are calm. The Today card reminds you.</P>
       </Page>
     );
   }
 
   return (
-    <Page>
+    <Page actions={<>
+      <Btn kind="primary" title="Save" onPress={() => save()} />
+      <Btn kind="ghost" title="Back to Part 1" onPress={() => setStep(1)} />
+    </>}>
       <Sticker bg={C.sky}>Part 2 · When you are calm</Sticker>
       <Comic bg={C.paper} inner={{ gap: 6 }}>
         <Sticker tiny bg={C.panel}>From Part 1</Sticker>
@@ -79,10 +81,6 @@ export default function RecordScreen() {
         <Rating label="How anxious are you now?" value={r.anxietyAfter} onChange={(v) => set({ anxietyAfter: v })}
           hint={change && change.after !== null ? change.text : change ? change.text : undefined} />
       </Panel>
-      <Row>
-        <Btn kind="primary" title="Save" onPress={() => save()} />
-        <Btn kind="ghost" title="Back to Part 1" onPress={() => setStep(1)} />
-      </Row>
     </Page>
   );
 }
