@@ -1,6 +1,6 @@
 # CBT Practice Log app: how to use it
 
-_Updated 2026-12-07. Also in the app: open **More** and tap **Guide**._
+_Updated 2026-12-29. Also in the app: open **More** and tap **Guide**._
 
 ## Start here
 
@@ -119,6 +119,7 @@ The chat coach from the tracker is not in the app yet. Your coach notes and chat
 
 ## What changed
 
+- **2026-12-29**: The "Before you start" card no longer flashes when the app opens. It shows only until you tap **Got it**.
 - **2026-12-07**: **Save** and the other form buttons stay above the keyboard, in a bar at the bottom of the screen.
 - **2026-11-19**: Speak your entries: a **Speak** button on text boxes, on the phone only. The widget buttons show their labels again.
 - **2026-11-17**: The widget shows a new saying every day, even when the app stays closed. Pick the kind of sayings: both, putting things off, or social anxiety.

@@ -1,14 +1,16 @@
 /* App state. Everything is loaded from the local database at start (the data is small) and every change is saved at once.
    No network. */
 import * as Crypto from 'expo-crypto';
+import * as SplashScreen from 'expo-splash-screen';
 import { useSQLiteContext } from 'expo-sqlite';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Text, View } from 'react-native';
 import { DEFAULT_LADDER, guessCountry, ladderList } from '../core/cbt';
 import { mergeImport } from '../core/migrate';
 import { emptyQuoteState, rateQuote, setSayingSet, type QuoteRating, type SayingSet, type QuoteRatingEntry, type QuoteState } from '../core/quotes';
 import { emptyData, type AppData, type Checkin, type Ladder, type LadderStep, type LadderTry, type TestResult, type ThoughtRecord } from '../core/types';
 import { listenToWidget, pullWidgetRatings, pushWidget } from '../widgets/sync';
+import { C, F } from '../ui/theme';
 import * as DB from './db';
 
 interface Store {
@@ -41,6 +43,7 @@ const nowIso = () => new Date().toISOString();
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const db = useSQLiteContext();
   const [ready, setReady] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [data, setData] = useState<AppData>(emptyData);
   const [quotes, setQuotes] = useState<QuoteState>(emptyQuoteState);
   const [settings, setSettingsState] = useState<DB.Settings>(DB.defaultSettings);
@@ -68,7 +71,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let alive = true;
     (async () => {
-      const loaded = await DB.loadAll(db);
+      let loaded: Awaited<ReturnType<typeof DB.loadAll>>;
+      try {
+        loaded = await DB.loadAll(db);
+      } catch (e) {
+        if (alive) setLoadError(e instanceof Error ? e.message : String(e));
+        SplashScreen.hideAsync().catch(() => {});
+        return;
+      }
       if (!alive) return;
       if (!loaded.settings.country) {
         loaded.settings.country = guessCountry(Intl.DateTimeFormat().resolvedOptions().timeZone);
@@ -79,6 +89,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       setQuotes(loaded.quotes);
       setSettingsState(loaded.settings);
       setReady(true);
+      // The splash stays up until the saved data is in, so screens never draw with empty defaults
+      // (that showed the "Before you start" card on every launch for a moment).
+      SplashScreen.hideAsync().catch(() => {});
       await syncWidget();
     })();
     return () => { alive = false; };
@@ -185,6 +198,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     },
   }), [ready, data, quotes, settings, db, commitData, commitQuotes, syncWidget]);
 
+  // Nothing draws until the saved data is loaded: defaults (introSeen false, no entries) must never show.
+  if (!ready) {
+    return (
+      <View style={{ flex: 1, backgroundColor: C.pageBot, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
+        {loadError ? <Text style={{ fontFamily: F.bodyBold, fontSize: 16, color: C.ink, textAlign: 'center' }}>Could not open your data. Close the app and open it again. ({loadError})</Text> : null}
+      </View>
+    );
+  }
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }
 
