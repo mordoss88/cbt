@@ -73,6 +73,8 @@ export default function LadderTab() {
               {!s.done ? <Btn small title="Log a try" onPress={() => router.push(`/try?step=${s.id}`)} /> : null}
               <Btn small kind={ready ? 'primary' : 'ghost'} title={s.done ? 'Not done yet' : 'Mark done'} onPress={() => setStepDone(s.id, !s.done)} />
               <Btn small kind="ghost" title="Edit" onPress={() => router.push(`/step?id=${s.id}`)} />
+              {(s.tries?.length ?? 0) > 0 ? <Btn small kind="ghost" title="Coach" accessibilityLabel={`Talk it through with the AI coach: ${s.text}`}
+                onPress={() => router.push(`/coach?step=${s.id}`)} /> : null}
             </Row>
           </Comic>
         );
