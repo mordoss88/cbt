@@ -29,8 +29,9 @@ At the top of Thoughts you see the saying of the day and one small task, for exa
 Add the **Daily saying** widget to your home screen. It is part of this app, so you do not need another app.
 
 - iPhone: touch and hold the home screen, tap **Edit** then **Add Widget**, and pick CBT Practice Log.
-- Android: touch and hold the home screen, tap **Widgets**, and pick CBT Practice Log. It starts at one row. Touch and hold it and drag the edges to resize it, from 2 cells wide and 1 row high up to most of the screen. A bigger widget shows more of the saying in bigger letters; a narrow one shows 👍 and 👎 buttons. If a widget you added before this update does not resize, remove it and add it again.
-- The saying changes every day, also when you do not open the app. On Android it can take up to an hour after midnight. The app sends the next 14 days at a time, so open it at least once every two weeks.
+- Android: touch and hold the home screen, tap **Widgets**, and pick CBT Practice Log. It starts at one row. To make it smaller (down to two cells) or bigger, touch and hold it and drag the edges. When it is bigger it shows more of the saying in bigger letters; a narrow one shows 👍 and 👎 buttons.
+- The saying changes every day just after midnight, also when you do not open the app. If you do not open the app for more than two weeks, the widget goes round the last two weeks of sayings again until you do.
+- After installing a new version of the app, remove the widget and add it again. **More > About** shows when the widget last changed on its own.
 - Tap **Helps** or **Not for me** on the widget to rate the saying. The rating is saved in the app the next time you open it.
 - On iPhone, tap the saying to open the app. Quick help is one tap away there.
 - The widget shows only the saying. Your entries never appear on the home screen.
@@ -132,6 +133,7 @@ The coach is an AI (Claude, made by Anthropic). It is not a person and not a the
 
 - **2026-12-29**: The "Before you start" card no longer flashes when the app opens. It shows only until you tap **Got it**.
 - **2026-12-07**: **Save** and the other form buttons stay above the keyboard, in a bar at the bottom of the screen.
+- **2026-12-06**: The Android widget can be made smaller or bigger, and shows more of the saying when it is bigger. It changes to a new saying just after midnight, even when the app stays closed.
 - **2026-11-26**: The AI coach (Claude) is in the app, off until you turn it on. Quick help asks if you are alone and suggests what fits. The Android widget resizes from 2x1 to most of the screen and shows more when it is bigger. About shows which version you run.
 - **2026-11-19**: Speak your entries: a **Speak** button on text boxes, on the phone only. The widget buttons show their labels again.
 - **2026-11-17**: The widget shows a new saying every day, even when the app stays closed. Pick the kind of sayings: both, putting things off, or social anxiety.
