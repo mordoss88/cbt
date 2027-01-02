@@ -1,5 +1,5 @@
 import {
-  COACH_MESSAGES, coachDataContext, runCoachTurn, entryFull, focusIds, historyTurns, parseCoachStream, problemFromStatus, recordLine,
+  COACH_MESSAGES, coachDataContext, runCoachTurn, entryFull, focusIds, focusStepIds, stepFull, stepTalkText, historyTurns, parseCoachStream, problemFromStatus, recordLine,
   runCoachTool, stepLines, textOf, toolUses, wholeText,
 } from '../src/core/coach';
 import { emptyData, type AppData, type ChatMessage, type ThoughtRecord } from '../src/core/types';
@@ -53,6 +53,26 @@ describe('coach context', () => {
     expect(c).toContain('Today: Weekly check-in (not done yet).');
     expect(c).toContain('[NEXT] Say one thing in the meeting (rated 50) · 1 try: Sat 21 Nov 2026, 10:00 peak 40');
     expect(c).not.toContain('SAFETY');
+  });
+
+  test('a ladder step asked about goes to the coach whole, with every try', () => {
+    const long = 'It went better than I thought.\nI stayed ' + 'y'.repeat(2000);
+    const step = { id: 's1', text: 'Say one thing in the meeting', rating: 60, ladder: 'l1',
+      tries: [{ at: '2026-11-20T10:00:00', peak: 70, predicted: 'Everyone will stare' },
+        { at: '2026-11-21T10:00:00', peak: 30, noSafety: true, predicted: 'I will freeze', happened: long }] };
+    const d: AppData = { ...emptyData(), ladders: [{ id: 'l1', name: 'Social' }], ladder: [step],
+      chat: [{ role: 'user', text: 'Talk', stepId: 's1', createdAt: '2026-11-22T10:00:00Z' },
+        { role: 'user', text: 'Old', stepId: 'gone', createdAt: '2026-11-19T10:00:00Z' }] };
+    expect(focusStepIds(d.chat)).toEqual(['s1', 'gone']);
+    const c = coachDataContext(d, NOW);
+    expect(c).toContain('LADDER STEPS THE PERSON ASKED ABOUT');
+    expect(c).not.toContain('ENTRIES THE PERSON ASKED ABOUT');
+    expect(c).toContain('Ladder step on the ladder "Social": Say one thing in the meeting (rated 60/100)');
+    expect(c).toContain('Try 1, Fri 20 Nov 2026, 10:00: highest anxiety 70/100\n  Predicted before: Everyone will stare');
+    expect(c).toContain('Try 2 (the latest), Sat 21 Nov 2026, 10:00: highest anxiety 30/100, without safety behaviors');
+    expect(c).toContain('What really happened:\n' + long);
+    expect(stepFull({ id: 'x', text: 'Drive', rating: 40 })).toContain('Not tried yet.');
+    expect(stepTalkText(step)).toBe('Help me talk through my ladder step "Say one thing in the meeting", my try from Sat 21 Nov 2026, 10:00 (highest anxiety 30).');
   });
 
   test('ladder lines say when there are no steps', () => {

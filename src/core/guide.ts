@@ -6,7 +6,7 @@
 export type GuideBlock = string | string[];
 export interface GuideSection { id: string; title: string; blocks: GuideBlock[] }
 
-export const GUIDE_UPDATED = '2026-12-29';
+export const GUIDE_UPDATED = '2027-01-02';
 export const GUIDE: GuideSection[] = [
   { id: 'start', title: 'Start here', blocks: [
     'CBT Practice Log helps you practise CBT skills for anxiety: write down anxious moments, test your thoughts and face fears in small steps.',
@@ -48,6 +48,7 @@ export const GUIDE: GuideSection[] = [
     'A fear ladder lists situations you avoid, rated from 0 (easy) to 100 (hardest). Start at the bottom.',
     ['Add steps two ways: **Write a step** or **Ideas**.',
       'Tap **Your next step** to log a try: first write what you predict, then rate your highest anxiety and what really happened.',
+      'After you save a try, tap **Talk it through with the coach** to go over how it went. On the ladder, a step you have tried has a **Coach** button too.',
       'Do a step again and again. When your highest anxiety drops to about half of the rating, mark it done and go one step up.',
       'Make one ladder for each fear, for example "Driving" or "Social". Tap a ladder name to change ladder.'] ] },
   { id: 'patterns', title: 'Patterns: see your progress', blocks: [
@@ -82,6 +83,7 @@ export const GUIDE: GuideSection[] = [
     ['It is off until you turn it on. Open **More**, tap **Open the coach**, read what is sent, and tap **Turn on the coach**. You need to be signed in (on the Cloud backup screen; you do not have to turn on backups).',
       'Write or speak your message and tap **Send**. Or tap one of the questions to start.',
       'To talk about one entry, open it and tap **Talk it through with the coach**. The coach gets the whole entry.',
+      'To talk about a ladder step, tap **Talk it through with the coach** after saving a try, or **Coach** on a step you have tried. The coach gets the step and every try of it: what you predicted, your highest anxiety and what really happened.',
       'The coach can save short notes about you and add steps to your ladders when you agree. Tap **Your coach sees…** to read the notes or tap **Forget**.',
       'The chat and the notes stay on your phone. **Clear chat** deletes the chat; **Turn the coach off** stops all sending.',
       'Not for emergencies. If you are in danger, open **Quick help**.'] ] },
@@ -94,6 +96,7 @@ export const GUIDE: GuideSection[] = [
       'No ads, no tracking, no analytics.'] ] },
 ];
 export const GUIDE_CHANGES: [string, string][] = [
+  ['2027-01-02', 'Talk a ladder step through with the coach: after you save a try, or with **Coach** on a step you have tried. The coach gets every try of the step.'],
   ['2026-12-29', 'The "Before you start" card no longer flashes when the app opens. It shows only until you tap **Got it**.'],
   ['2026-12-07', '**Save** and the other form buttons stay above the keyboard, in a bar at the bottom of the screen.'],
   ['2026-12-06', 'The Android widget can be made smaller or bigger, and shows more of the saying when it is bigger. It changes to a new saying just after midnight, even when the app stays closed.'],

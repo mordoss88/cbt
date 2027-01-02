@@ -56,6 +56,8 @@ export default function TryScreen() {
           <P>Well done. Every try teaches your brain that you can handle this.</P>
           {predicted ? <P muted>You predicted: “{predicted}”. Compare it with what happened.</P> : null}
           {ready ? <P bold style={{ color: C.skyDeep }}>Your highest anxiety was half of the rating or less. You can mark this step done and go one step up.</P> : null}
+          <Btn kind="dark" title="Talk it through with the coach" accessibilityLabel="Talk it through with the AI coach. Opens the coach with this step and your tries."
+            onPress={() => router.replace(`/coach?step=${step.id}`)} />
           <Row>
             {ready ? <Btn kind="primary" title="Mark done" onPress={async () => { await setStepDone(step.id, true); router.back(); }} /> : null}
             <Btn title="Close" onPress={() => router.back()} />

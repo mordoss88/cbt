@@ -7,7 +7,7 @@ import { useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { helplineText, todayTask } from '../core/cbt';
 import {
-  CHAT_SUGGESTIONS, COACH_LABEL, COACH_MESSAGES, MAX_USER_MSG, coachDataContext, fmtWhen, runCoachTurn, trunc, type CoachProblem,
+  CHAT_SUGGESTIONS, COACH_LABEL, COACH_MESSAGES, MAX_USER_MSG, coachDataContext, fmtWhen, runCoachTurn, stepTalkText, trunc, type CoachProblem,
 } from '../core/coach';
 import type { AppData, ChatMessage } from '../core/types';
 import { useBackup } from '../data/backup';
@@ -59,7 +59,7 @@ function Bubble({ m, live }: { m: ChatMessage; live?: boolean }) {
         ))}
       </Comic>
       <Text style={{ fontFamily: F.body, fontSize: 12, color: C.ink, alignSelf: mine ? 'flex-end' : 'flex-start' }}>
-        {mine ? 'You' : 'AI coach'}{m.createdAt ? ' · ' + fmtWhen(m.createdAt).split(', ')[1] : ''}{m.recId ? ' · Whole entry sent' : ''}
+        {mine ? 'You' : 'AI coach'}{m.createdAt ? ' · ' + fmtWhen(m.createdAt).split(', ')[1] : ''}{m.recId ? ' · Whole entry sent' : m.stepId ? ' · Ladder step sent' : ''}
         {live ? ' · writing…' : m.flag === 'cut' ? ' · stopped early' : m.flag === 'stopped' ? ' · stopped' : ''}
       </Text>
     </View>
@@ -67,17 +67,21 @@ function Bubble({ m, live }: { m: ChatMessage; live?: boolean }) {
 }
 
 export default function CoachScreen() {
-  const { rec } = useLocalSearchParams<{ rec?: string }>();
+  const { rec, step } = useLocalSearchParams<{ rec?: string; step?: string }>();
   const db = useSQLiteContext();
   const { data, settings, setSettings, updateData } = useStore();
   const backup = useBackup();
   // "Talk it through with the coach" from an entry: a ready message, the whole entry goes with it.
   const [start] = useState(() => {
     const r = rec ? data.records.find((x) => x.id === rec) : undefined;
-    return r ? { recId: r.id, text: 'Help me talk through my entry from ' + fmtWhen(r.when || r.createdAt) + (r.situation ? ': "' + trunc(r.situation, 80) + '"' : '') + '.' } : { recId: undefined, text: '' };
+    if (r) return { recId: r.id, stepId: undefined, text: 'Help me talk through my entry from ' + fmtWhen(r.when || r.createdAt) + (r.situation ? ': "' + trunc(r.situation, 80) + '"' : '') + '.' };
+    // The same from a ladder step (after logging a try): every try of the step goes with it.
+    const s = step ? data.ladder.find((x) => x.id === step) : undefined;
+    return s ? { recId: undefined, stepId: s.id, text: stepTalkText(s) } : { recId: undefined, stepId: undefined, text: '' };
   });
   const [text, setText] = useState(start.text);
   const [recId, setRecId] = useState<string | undefined>(start.recId);
+  const [stepId, setStepId] = useState<string | undefined>(start.stepId);
   const [busy, setBusy] = useState(false);
   const [live, setLive] = useState('');
   const [problem, setProblem] = useState<CoachProblem | null>(null);
@@ -121,8 +125,8 @@ export default function CoachScreen() {
   const send = async (t: string) => {
     const msg = t.trim().slice(0, MAX_USER_MSG);
     if (!msg || busy) return;
-    const m: ChatMessage = { id: newId(), role: 'user', text: msg, createdAt: new Date().toISOString(), ...(recId ? { recId } : {}) };
-    setText(''); setRecId(undefined);
+    const m: ChatMessage = { id: newId(), role: 'user', text: msg, createdAt: new Date().toISOString(), ...(recId ? { recId } : {}), ...(stepId ? { stepId } : {}) };
+    setText(''); setRecId(undefined); setStepId(undefined);
     await updateData((x) => ({ ...x, chat: [...x.chat, m] }));
     await ask();
   };
@@ -187,6 +191,7 @@ export default function CoachScreen() {
 
       <Field label="Message to your coach" value={text} onChangeText={setText} placeholder="Write or speak to your coach…" />
       {recId ? <P muted>The coach gets your whole entry with this message.</P> : null}
+      {stepId ? <P muted>The coach gets this ladder step and all your tries of it with this message.</P> : null}
       <Row>
         {busy
           ? <Btn title="Stop" onPress={() => ctl.current?.abort()} />
